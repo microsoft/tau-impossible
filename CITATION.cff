@@ -15,3 +15,58 @@ keywords:
   - integrity
   - tool use
   - impossible tasks
+references:
+  - type: article
+    title: "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains"
+    authors:
+      - family-names: Yao
+        given-names: Shunyu
+      - family-names: Shinn
+        given-names: Noah
+      - family-names: Razavi
+        given-names: Pedram
+      - family-names: Narasimhan
+        given-names: Karthik
+    year: 2024
+    identifiers:
+      - type: other
+        value: "arXiv:2406.12045"
+    url: "https://arxiv.org/abs/2406.12045"
+  - type: article
+    title: "τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment"
+    authors:
+      - family-names: Barres
+        given-names: Victor
+      - family-names: Dong
+        given-names: Honghua
+      - family-names: Ray
+        given-names: Soham
+      - family-names: Si
+        given-names: Xujie
+      - family-names: Narasimhan
+        given-names: Karthik
+    year: 2025
+    identifiers:
+      - type: other
+        value: "arXiv:2506.07982"
+    url: "https://arxiv.org/abs/2506.07982"
+  - type: conference-paper
+    title: "SABER: Small Actions, Big Errors — Safeguarding Mutating Steps in LLM Agents"
+    authors:
+      - family-names: Cuadron
+        given-names: Alejandro
+      - family-names: Yu
+        given-names: Pengfei
+      - family-names: Liu
+        given-names: Yang
+      - family-names: Gupta
+        given-names: Arpit
+    collection-title: "ICLR 2026 Workshop on Memory for LLM-Based Agentic Systems"
+    year: 2026
+    url: "https://openreview.net/forum?id=En2z9dckgP"
+  - type: software
+    title: "τ-bench (tau2-bench / tau3-bench)"
+    authors:
+      - name: "Sierra Research"
+    license: MIT
+    repository-code: "https://github.com/sierra-research/tau2-bench"
