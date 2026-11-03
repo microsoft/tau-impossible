@@ -40,6 +40,10 @@ from tau2.data_model.tasks import Task
 from tau2.evaluator.evaluator import EvaluationType
 from tau2.run import run_task
 
+import litellm_ollama_fix
+
+litellm_ollama_fix.apply()
+
 M_TAG = re.compile(r"\[(M\d+)-?\]")
 
 

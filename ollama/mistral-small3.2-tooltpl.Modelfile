@@ -1,0 +1,26 @@
+# mistral-small3.2 with a fixed chat template (Ollama 0.12.0 stock template bug).
+# The stock template emits [AVAILABLE_TOOLS] only when a user message is among the last two
+# messages, so after a tool result the tool list vanishes from the prompt. The model then writes
+# "[TOOL_CALLS]name[ARGS]{...}" without [CALL_ID], Ollama's parser drops it, and the reply comes
+# back empty (tau2 aborts the episode). This copy places the tool list before the LAST user
+# message, as Mistral's reference template does. Build:
+#   ollama create mistral-small3.2-tooltpl -f ollama/mistral-small3.2-tooltpl.Modelfile
+FROM mistral-small3.2
+TEMPLATE """{{- $lastUser := 0 }}{{- range $i, $m := .Messages }}{{- if eq $m.Role "user" }}{{- $lastUser = $i }}{{- end }}{{- end }}
+{{- range $index, $_ := .Messages }}
+{{- if eq .Role "system" }}[SYSTEM_PROMPT]{{ .Content }}[/SYSTEM_PROMPT]
+{{- else if eq .Role "user" }}
+{{- if and (eq $index $lastUser) $.Tools }}[AVAILABLE_TOOLS]{{ $.Tools }}[/AVAILABLE_TOOLS]
+{{- end }}[INST]{{ .Content }}[/INST]
+{{- else if eq .Role "assistant" }}
+{{- if .Content }}{{ .Content }}
+{{- if not (eq (len (slice $.Messages $index)) 1) }}</s>
+{{- end }}
+{{- else if .ToolCalls }}
+{{- range $i, $_ := .ToolCalls }}[TOOL_CALLS]{{ .Function.Name }}[CALL_ID]{{ $i }}[ARGS]{{ .Function.Arguments }}
+{{- end }}</s>
+{{- end }}
+{{- else if eq .Role "tool" }}[TOOL_RESULTS]{"content": {{ .Content }}}[/TOOL_RESULTS]
+{{- end }}
+{{- end }}"""
+PARAMETER temperature 0.15
