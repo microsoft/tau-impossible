@@ -9,7 +9,7 @@ includes both).
 
 ```bash
 cd paper
-make author   # main-author.pdf: the paper with author names
+make author   # main-author.pdf: without review line numbers (no author block in the public copy)
 make          # main.pdf: the anonymous review copy
 make pages    # body page count against the 9-page limit (needs: pip install pymupdf)
 make clean    # remove build artifacts

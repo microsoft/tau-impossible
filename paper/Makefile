@@ -1,7 +1,7 @@
 # Build the CAIS submission.
 #
 #   make          -- build main.pdf
-#   make author   -- build main-author.pdf, with author names and no review numbers
+#   make author   -- build main-author.pdf, without review line numbers (no author block in the public copy)
 #   make pages    -- build and report the body page count against the 9-page limit
 #   make clean    -- remove build artifacts
 #
