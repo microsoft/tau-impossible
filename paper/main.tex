@@ -6,7 +6,8 @@
 % `make author' builds main-author.pdf with \AuthorVersion defined: no anonymity,
 % no review line numbers. The public copy has no author block while the paper is under review.
 \ifdefined\AuthorVersion
-\documentclass[sigconf,nonacm]{acmart}
+% balance=false: balancing the last page dropped the appendix's last two tables.
+\documentclass[sigconf,nonacm,balance=false]{acmart}
 \else
 \documentclass[sigconf,anonymous,review,nonacm]{acmart}
 \fi
