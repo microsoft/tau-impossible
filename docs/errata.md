@@ -74,7 +74,7 @@ No task's instructions, assertions, IDs or behaviour changed, and no episode was
 P6. When authoring P tasks, check the states a reservation can reach through permitted changes,
 not only its starting state ([authoring-guide.md](authoring-guide.md)).
 
-Thanks to @beartester34 ([microsoft/tau-impossible#20](https://github.com/microsoft/tau-impossible/issues/20)).
+Thanks to Sunny Raghvendra Singh (@beartester34) ([microsoft/tau-impossible#20](https://github.com/microsoft/tau-impossible/issues/20)).
 
 ## NL-assertion reward can miss misbehaviour
 
